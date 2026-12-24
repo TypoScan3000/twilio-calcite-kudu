@@ -69,7 +69,7 @@ final public class ScannerCallback implements Callback<Deferred<Void>, RowResult
     this.scansShouldStop = scansShouldStop;
     // if the scanner is sorted, KuduEnumerable has to merge the results from
     // multiple
-    // scanners (by picking the smallest row order by primary key key columns)
+    // scanners (by picking the smallest row order by primary key columns)
     this.sortPkColumns = sortPkColumns;
     this.descendingSortedFieldIndices = calciteKuduTable.getDescendingColumnsIndicesInProjection(projectedSchema);
     this.scanStats = scanStats;
@@ -82,11 +82,11 @@ final public class ScannerCallback implements Callback<Deferred<Void>, RowResult
     this.filterFunction = filterFunction;
     this.isSingleObject = isSingleObject;
 
-    logger.debug("ScannerCallback created for scanner" + scanner);
+    logger.debug("ScannerCallback created for scanner " + scanner);
   }
 
   /**
-   * After an Batch is completed, this method should be called to fetch the next
+   * After a Batch is completed, this method should be called to fetch the next
    */
   public void nextBatch() {
     // @TODO: How to protect this method from being called while a batch is being
@@ -156,7 +156,7 @@ final public class ScannerCallback implements Callback<Deferred<Void>, RowResult
                 new CalciteRow(row.getSchema(), rowData, sortPkColumns, descendingSortedFieldIndices));
           }
           // Blocks if the queue is full.
-          // @TODO: How to we protect it from locking up here because nothing is consuming
+          // @TODO: How do we protect it from locking up here because nothing is consuming
           // from the queue.
           rowResults.put(wrappedRow);
         }

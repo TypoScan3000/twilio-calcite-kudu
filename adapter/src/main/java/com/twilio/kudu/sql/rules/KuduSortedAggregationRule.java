@@ -117,11 +117,11 @@ public class KuduSortedAggregationRule extends KuduSortRule {
         convert(project, project.getTraitSet().replace(RelCollations.EMPTY)), newCollation, originalSort.offset,
         originalSort.fetch, true, false, pkSortColumns);
 
-    // Copy in the new collation because! this new rel is now coming out Sorted.
+    // Copy in the new collation because this new rel is now coming out Sorted.
     final RelNode newkuduToEnumerableRel = kuduToEnumerableRel
         .copy(kuduToEnumerableRel.getTraitSet().replace(newCollation), Lists.newArrayList(newSort));
 
-    // Create a the aggregation relation and indicate it is sorted based on result.
+    // Create the aggregation relation and indicate it is sorted based on result.
     // Add in our sorted collation into the aggregation as the input:
     // kuduToEnumerable
     // is coming out sorted because the kudu sorted rel is enabling it.

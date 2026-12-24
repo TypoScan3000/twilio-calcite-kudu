@@ -40,7 +40,7 @@ public class CubeMutationState extends MutationState {
   // the event time pk column value is truncated to the cube time rollup
   private final Map<ByteVec, Object[]> aggregatedValues = new HashMap<>();
 
-  // list of pair of pk column values and non-pk columnn values in the current
+  // list of pair of pk column values and non-pk column values in the current
   // batch to be
   // written to the cube table
   private final List<Pair<Object[], Object[]>> currentBatchAggregations = new ArrayList<>();

@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
  * returns an {@link Enumerable} for the Right hand side of a nested join.
  * <p>
  * This implementation uses a cache to hold objects from the scan to prevent
- * going creating {@link AsyncKuduScanner} for repeated rows
+ * creating {@link AsyncKuduScanner} for repeated rows
  */
 public final class NestedJoinFactory implements Function1<List<Object>, Enumerable<Object>> {
 
@@ -66,7 +66,7 @@ public final class NestedJoinFactory implements Function1<List<Object>, Enumerab
   public Enumerable<Object> apply(final List<Object> batchFromLeftTable) {
     if (batchFromLeftTable.size() >= resultCache.capacity) {
       LOG.warn(
-          "Batch (count: {}) is larger than the result cache size (size: {}). This makes prevents the cache from being effective",
+          "Batch (count: {}) is larger than the result cache size (size: {}). This prevents the cache from being effective",
           batchFromLeftTable.size(), resultCache.capacity);
     }
 

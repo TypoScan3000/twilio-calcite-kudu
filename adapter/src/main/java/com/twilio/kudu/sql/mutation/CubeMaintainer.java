@@ -89,8 +89,8 @@ public class CubeMaintainer {
 
   /**
    * Remaps the fact table columns to the cube table pk columns (dimensions) and
-   * the cube table non pk columns (measures) Also truncates the event time column
-   * to the cube rollup time
+   * the cube table non pk columns (measures). Also truncates the event time
+   * column to the cube rollup time
    * 
    * @param colIndexToValueMap map from fact table column index to column value
    * @return pair of array of pk column values and array of non-pk column values

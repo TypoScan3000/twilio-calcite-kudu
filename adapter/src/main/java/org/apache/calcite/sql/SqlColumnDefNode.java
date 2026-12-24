@@ -83,7 +83,7 @@ public class SqlColumnDefNode extends AbstractSqlNode {
     // set the compression
     if (compression != null) {
       if (!(compression instanceof SqlLiteral)) {
-        throw new IllegalArgumentException("Encoding should be a literal constant");
+        throw new IllegalArgumentException("Compression should be a literal constant");
       }
       String compressionString = ((SqlLiteral) compression).getValueAs(String.class);
       columnSchemaBuilder.compressionAlgorithm(ColumnSchema.CompressionAlgorithm.valueOf(compressionString));
@@ -94,7 +94,7 @@ public class SqlColumnDefNode extends AbstractSqlNode {
     // set the comment
     if (comment != null) {
       if (!(comment instanceof SqlLiteral)) {
-        throw new IllegalArgumentException("Encoding should be a literal constant");
+        throw new IllegalArgumentException("Comment should be a literal constant");
       }
       String commentString = ((SqlLiteral) comment).getStringValue();
       columnSchemaBuilder.comment(commentString);
